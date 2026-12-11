@@ -73,7 +73,10 @@ void main() {
     final notifier = container.read(noticeBoardProvider.notifier);
 
     notifier.setFilter(NoticeFilter.unread);
-    expect(container.read(noticeBoardProvider).value!.filteredNotices.length, 2);
+    expect(
+      container.read(noticeBoardProvider).value!.filteredNotices.length,
+      2,
+    );
 
     notifier.setFilter(NoticeFilter.exams);
     expect(
@@ -88,7 +91,10 @@ void main() {
     );
 
     notifier.setFilter(NoticeFilter.all);
-    expect(container.read(noticeBoardProvider).value!.filteredNotices.length, 3);
+    expect(
+      container.read(noticeBoardProvider).value!.filteredNotices.length,
+      3,
+    );
   });
 
   test('optimistically marks read on tap and keeps state on success', () async {
@@ -146,22 +152,25 @@ void main() {
     verify(() => repo.markAsRead('n_001')).called(1);
   });
 
-  test('markAllAsRead optimistically marks all and rolls back on failure', () async {
-    when(() => repo.markAllAsRead())
-        .thenAnswer((_) async => const Err(Failure.server()));
+  test(
+    'markAllAsRead optimistically marks all and rolls back on failure',
+    () async {
+      when(() => repo.markAllAsRead())
+          .thenAnswer((_) async => const Err(Failure.server()));
 
-    await container.read(noticeBoardProvider.future);
-    final notifier = container.read(noticeBoardProvider.notifier);
+      await container.read(noticeBoardProvider.future);
+      final notifier = container.read(noticeBoardProvider.notifier);
 
-    await notifier.markAllAsRead();
+      await notifier.markAllAsRead();
 
-    final state = container.read(noticeBoardProvider).value!;
-    expect(state.unreadCount, 2);
-    expect(state.notices[0].isRead, isFalse);
-    expect(state.notices[1].isRead, isFalse);
-    expect(state.notices[2].isRead, isTrue);
-    expect(state.snackbarError, const NoticeActionError.markAllRead());
-  });
+      final state = container.read(noticeBoardProvider).value!;
+      expect(state.unreadCount, 2);
+      expect(state.notices[0].isRead, isFalse);
+      expect(state.notices[1].isRead, isFalse);
+      expect(state.notices[2].isRead, isTrue);
+      expect(state.snackbarError, const NoticeActionError.markAllRead());
+    },
+  );
 
   test('refresh reloads notices from repository', () async {
     await container.read(noticeBoardProvider.future);

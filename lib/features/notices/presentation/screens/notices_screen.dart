@@ -20,10 +20,7 @@ class NoticesScreen extends ConsumerWidget {
     final asyncBoard = ref.watch(noticeBoardProvider);
     final notifier = ref.read(noticeBoardProvider.notifier);
 
-    ref.listen<AsyncValue<NoticeBoardState>>(noticeBoardProvider, (
-      prev,
-      next,
-    ) {
+    ref.listen<AsyncValue<NoticeBoardState>>(noticeBoardProvider, (prev, next) {
       final error = next.value?.snackbarError;
       if (error != null && prev?.value?.snackbarError != error) {
         _showRollbackSnackbar(context, notifier, error);

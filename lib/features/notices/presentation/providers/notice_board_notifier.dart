@@ -7,8 +7,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'notice_board_notifier.g.dart';
 
+Duration? _noRetry(int retryCount, Object error) => null;
+
 /// Manages notice loading, filtering, in-place expansion, and optimistic reads.
-@riverpod
+@Riverpod(retry: _noRetry)
 class NoticeBoardNotifier extends _$NoticeBoardNotifier {
   @override
   Future<NoticeBoardState> build() async {
@@ -158,9 +160,11 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     await refresh();
   }
 
-  void armLoadFailure() => ref.read(debugFailureSwitchProvider).armLoadFailure();
+  void armLoadFailure() =>
+      ref.read(debugFailureSwitchProvider).armLoadFailure();
 
-  void armSaveFailure() => ref.read(debugFailureSwitchProvider).armSaveFailure();
+  void armSaveFailure() =>
+      ref.read(debugFailureSwitchProvider).armSaveFailure();
 
   List<NoticeEntity> _setNoticeRead(
     List<NoticeEntity> list,

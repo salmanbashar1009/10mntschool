@@ -39,8 +39,7 @@ class NoticeListView extends StatelessWidget {
                 AppSpacing.xxl,
               ),
               itemCount: items.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(height: AppSpacing.md),
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
               itemBuilder: (context, index) {
                 final notice = items[index];
                 return NoticeCard(

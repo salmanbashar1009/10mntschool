@@ -104,8 +104,3 @@ The workflow at [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on eve
 2. **`build_android`**: Builds `app-debug.apk` and uploads it as a workflow artifact.
 3. **`build_web`**: Builds the Flutter web release bundle and uploads it as a workflow artifact.
 
----
-
-## AI Usage Log
-
-See [AI_USAGE.md](AI_USAGE.md) for the chronological log of prompts used during development.

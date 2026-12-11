@@ -48,7 +48,9 @@ class _FileAssetLoader extends AssetLoader {
 
   @override
   Future<Map<String, dynamic>> load(String path, Locale locale) async {
-    final file = File('$path/${locale.languageCode}-${locale.countryCode}.json');
+    final file = File(
+      '$path/${locale.languageCode}-${locale.countryCode}.json',
+    );
     return jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
   }
 }
@@ -95,26 +97,27 @@ void main() {
     repo = _MockNoticeRepository();
   });
 
-  testWidgets('shows skeleton loading during 5-second delay then renders list', (
-    tester,
-  ) async {
-    final completer = Completer<Result<List<NoticeEntity>>>();
-    when(() => repo.getNotices(unreadOnly: false))
-        .thenAnswer((_) => completer.future);
+  testWidgets(
+    'shows skeleton loading during 5-second delay then renders list',
+    (tester) async {
+      final completer = Completer<Result<List<NoticeEntity>>>();
+      when(() => repo.getNotices(unreadOnly: false))
+          .thenAnswer((_) => completer.future);
 
-    await _pumpApp(tester, repo: repo, prefs: prefs);
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 2));
+      await _pumpApp(tester, repo: repo, prefs: prefs);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
 
-    expect(find.byType(NoticeSkeletonList), findsOneWidget);
+      expect(find.byType(NoticeSkeletonList), findsOneWidget);
 
-    completer.complete(Success(_sampleNotices()));
-    await tester.pumpAndSettle();
+      completer.complete(Success(_sampleNotices()));
+      await tester.pumpAndSettle();
 
-    expect(find.byType(NoticeSkeletonList), findsNothing);
-    expect(find.text('Class rescheduled'), findsOneWidget);
-    expect(find.text('New'), findsOneWidget);
-  });
+      expect(find.byType(NoticeSkeletonList), findsNothing);
+      expect(find.text('Class rescheduled'), findsOneWidget);
+      expect(find.text('New'), findsOneWidget);
+    },
+  );
 
   testWidgets('shows empty state when no notices exist', (tester) async {
     when(() => repo.getNotices(unreadOnly: false))

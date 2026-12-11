@@ -16,4 +16,4 @@
 | T-012 | Widget Tests | Write widget tests for loading, empty, error, expansion, optimistic rollback, retry, and EN/BN l10n | FR-016..FR-019 | T-009 | All widget tests pass | Completed |
 | T-013 | Integration Tests | Write end-to-end integration test in `integration_test/` | NFR-006 | T-012 | Integration test passes on Windows desktop | Completed |
 | T-014 | QA & Audit | Run `build_runner`, `dart format .`, `flutter analyze`, 200-line file audit, boundary check | NFR-003, NFR-005 | T-013 | 0 analyzer issues, all files <= 200 lines | Completed |
-| T-015 | Docs & Delivery | Write `README.md`, `AI_USAGE.md`, commit & push to GitHub (screenshots/recording require manual device capture) | Deliverables | T-014 | Docs & commits complete | Completed |
+| T-015 | Docs & Delivery | Write `README.md`, commit & push to GitHub (screenshots/recording require manual device capture) | Deliverables | T-014 | Docs & commits complete | Completed |

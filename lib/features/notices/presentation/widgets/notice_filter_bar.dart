@@ -45,9 +45,10 @@ class NoticeFilterBar extends StatelessWidget {
   String _labelFor(NoticeFilter filter) {
     return switch (filter) {
       NoticeFilter.all => 'filters.all'.tr(),
-      NoticeFilter.unread => unreadCount > 0
-          ? '${'filters.unread'.tr()} ($unreadCount)'
-          : 'filters.unread'.tr(),
+      NoticeFilter.unread =>
+        unreadCount > 0
+            ? '${'filters.unread'.tr()} ($unreadCount)'
+            : 'filters.unread'.tr(),
       NoticeFilter.exams => 'filters.exams'.tr(),
       NoticeFilter.classes => 'filters.classes'.tr(),
       NoticeFilter.general => 'filters.general'.tr(),

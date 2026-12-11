@@ -134,9 +134,8 @@ class _LanguageButton extends StatelessWidget {
         ),
         child: Text(
           'actions.language'.tr(),
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          style: Theme.of(context).textTheme.labelMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.primary),
         ),
       ),
     );

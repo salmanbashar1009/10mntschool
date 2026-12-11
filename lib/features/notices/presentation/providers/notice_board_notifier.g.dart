@@ -21,7 +21,7 @@ final class NoticeBoardNotifierProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: _noRetry,
         name: r'noticeBoardProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -37,7 +37,7 @@ final class NoticeBoardNotifierProvider
 }
 
 String _$noticeBoardNotifierHash() =>
-    r'61f8ff0815cfdcfd2cade18a0e8c4eca2c77f496';
+    r'2ecb310fecb691411af39a23e4e5e14c73e74652';
 
 /// Manages notice loading, filtering, in-place expansion, and optimistic reads.
 

@@ -13,18 +13,12 @@ class NoticeLocalDatasource {
 
   Future<void> addReadId(String id) async {
     final ids = getReadIds()..add(id);
-    await _prefs.setStringList(
-      AppConstants.readNoticeIdsKey,
-      ids.toList(),
-    );
+    await _prefs.setStringList(AppConstants.readNoticeIdsKey, ids.toList());
   }
 
   Future<void> addReadIds(Iterable<String> newIds) async {
     final ids = getReadIds()..addAll(newIds);
-    await _prefs.setStringList(
-      AppConstants.readNoticeIdsKey,
-      ids.toList(),
-    );
+    await _prefs.setStringList(AppConstants.readNoticeIdsKey, ids.toList());
   }
 
   Future<void> clearReadIds() async {

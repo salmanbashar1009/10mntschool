@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_colors.dart';
 import 'package:notice_101/core/theme/app_spacing.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_entity.dart';
+import 'package:notice_101/features/notices/presentation/widgets/notice_card_body.dart';
 
 /// Expandable notice card with clear visual distinction between read and unread.
 class NoticeCard extends StatelessWidget {
@@ -68,7 +69,7 @@ class NoticeCard extends StatelessWidget {
                   ),
                   AnimatedCrossFade(
                     firstChild: const SizedBox.shrink(),
-                    secondChild: _ExpandedBody(
+                    secondChild: NoticeCardBody(
                       body: body,
                       attachmentLabel: notice.attachmentLabel,
                       onAttachmentTap: onAttachmentTap,
@@ -172,45 +173,5 @@ class _CardHeader extends StatelessWidget {
       'classes' => 'categories.classes'.tr(),
       _ => 'categories.general'.tr(),
     };
-  }
-}
-
-class _ExpandedBody extends StatelessWidget {
-  const _ExpandedBody({
-    required this.body,
-    this.attachmentLabel,
-    this.onAttachmentTap,
-  });
-
-  final String body;
-  final String? attachmentLabel;
-  final VoidCallback? onAttachmentTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Divider(height: 1, color: theme.colorScheme.outline),
-          const SizedBox(height: AppSpacing.md),
-          Text(body, style: theme.textTheme.bodyMedium),
-          if (attachmentLabel != null) ...[
-            const SizedBox(height: AppSpacing.sm),
-            ActionChip(
-              avatar: Icon(
-                Icons.attach_file,
-                size: 16,
-                color: theme.colorScheme.primary,
-              ),
-              label: Text(attachmentLabel!),
-              onPressed: onAttachmentTap,
-            ),
-          ],
-        ],
-      ),
-    );
   }
 }

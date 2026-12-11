@@ -97,6 +97,15 @@ flutter test integration_test -d windows
 
 ---
 
+## CI/CD (GitHub Actions)
+
+The workflow at [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on every push and pull request to `main`:
+1. **`analyze_and_test`**: Installs dependencies, runs `build_runner`, checks `dart format`, runs `flutter analyze`, enforces the 200-line file limit on `lib/*.dart`, and executes `flutter test --coverage`.
+2. **`build_android`**: Builds `app-debug.apk` and uploads it as a workflow artifact.
+3. **`build_web`**: Builds the Flutter web release bundle and uploads it as a workflow artifact.
+
+---
+
 ## AI Usage Log
 
 See [AI_USAGE.md](AI_USAGE.md) for the chronological log of prompts used during development.

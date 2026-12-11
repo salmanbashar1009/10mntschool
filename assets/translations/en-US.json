@@ -1,0 +1,58 @@
+{
+  "app": {
+    "title": "Notices"
+  },
+  "actions": {
+    "mark_all_read": "Mark all read",
+    "retry": "Retry",
+    "undo": "Undo",
+    "language": "বাংলা",
+    "debug_menu": "Debug options",
+    "fail_next_load": "Fail next load once",
+    "fail_next_save": "Fail next save once",
+    "toggle_theme": "Toggle theme",
+    "reset_read_state": "Reset read state"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "badges": {
+    "new": "New",
+    "unread_count": "{count} unread"
+  },
+  "categories": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "empty": {
+    "no_notices_title": "No notices yet",
+    "no_notices_subtitle": "New notices from your school show up here",
+    "all_caught_up_title": "You're all caught up",
+    "all_caught_up_subtitle": "No unread notices right now",
+    "filtered_empty_title": "No matching notices",
+    "filtered_empty_subtitle": "Try switching to All to see every notice"
+  },
+  "errors": {
+    "load_failed_title": "Couldn't load notices",
+    "load_failed_subtitle": "Check your connection and try again.",
+    "mark_read_failed": "Couldn't mark as read",
+    "mark_all_failed": "Couldn't mark all as read",
+    "debug_load_armed": "Next load will fail once",
+    "debug_save_armed": "Next save will fail once",
+    "marked_read": "Marked as read",
+    "marked_unread": "Marked as unread",
+    "all_marked_read": "All notices marked as read",
+    "attachment_info": "Attachment: {label}"
+  },
+  "semantics": {
+    "unread_notice": "Unread notice: {title}",
+    "read_notice": "Read notice: {title}",
+    "expand_hint": "Double tap to expand",
+    "collapse_hint": "Double tap to collapse"
+  }
+}

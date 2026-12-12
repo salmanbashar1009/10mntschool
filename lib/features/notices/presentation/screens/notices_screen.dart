@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/app/providers/app_providers.dart';
+import 'package:notice_101/core/errors/failure.dart';
 import 'package:notice_101/core/theme/app_colors.dart';
 import 'package:notice_101/core/widgets/empty_state_view.dart';
 import 'package:notice_101/features/notices/presentation/providers/notice_board_notifier.dart';
@@ -49,8 +50,9 @@ class NoticesScreen extends ConsumerWidget {
                 _showInfoSnackbar(context, 'errors.debug_save_armed'.tr());
               },
               onResetReadState: notifier.resetReadState,
+              onShowEmptyState: notifier.clearAllNoticesForEmptyStateTest,
             ),
-            if (boardState != null)
+            if (boardState != null && boardState.notices.isNotEmpty)
               NoticeFilterBar(
                 activeFilter: boardState.activeFilter,
                 unreadCount: boardState.unreadCount,
@@ -59,7 +61,10 @@ class NoticesScreen extends ConsumerWidget {
             Expanded(
               child: asyncBoard.when(
                 loading: () => const NoticeSkeletonList(),
-                error: (_, _) => _ErrorBody(onRetry: notifier.refresh),
+                error: (error, _) => _ErrorBody(
+                  failure: error is Failure ? error : const Failure.server(),
+                  onRetry: notifier.refresh,
+                ),
                 data: (data) => NoticeListView(
                   boardState: data,
                   onRefresh: notifier.refresh,
@@ -121,14 +126,21 @@ class NoticesScreen extends ConsumerWidget {
 }
 
 class _ErrorBody extends StatelessWidget {
-  const _ErrorBody({required this.onRetry});
+  const _ErrorBody({required this.failure, required this.onRetry});
+  final Failure failure;
   final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isNetwork = failure is NetworkFailure;
+
+    final icon = isNetwork
+        ? Icons.wifi_off_rounded
+        : Icons.warning_amber_rounded;
+
     return EmptyStateView(
-      icon: Icons.warning_amber_rounded,
+      icon: icon,
       iconColor: AppColors.error,
       iconBackgroundColor: isDark
           ? AppColors.errorSoftDark

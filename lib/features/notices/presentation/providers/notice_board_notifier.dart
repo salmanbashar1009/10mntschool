@@ -156,6 +156,12 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     await refresh();
   }
 
+  void clearAllNoticesForEmptyStateTest() {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(current.copyWith(notices: const []));
+  }
+
   void armLoadFailure() {
     ref.read(debugFailureSwitchProvider).armLoadFailure();
     refresh();

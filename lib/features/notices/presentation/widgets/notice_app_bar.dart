@@ -13,6 +13,7 @@ class NoticeAppBar extends StatelessWidget {
     required this.onArmLoadFailure,
     required this.onArmSaveFailure,
     required this.onResetReadState,
+    required this.onShowEmptyState,
     super.key,
   });
 
@@ -23,6 +24,7 @@ class NoticeAppBar extends StatelessWidget {
   final VoidCallback onArmLoadFailure;
   final VoidCallback onArmSaveFailure;
   final VoidCallback onResetReadState;
+  final VoidCallback onShowEmptyState;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +101,8 @@ class NoticeAppBar extends StatelessWidget {
                   onArmLoadFailure();
                 case 'fail_save':
                   onArmSaveFailure();
+                case 'empty_state':
+                  onShowEmptyState();
                 case 'reset':
                   onResetReadState();
               }
@@ -115,6 +119,10 @@ class NoticeAppBar extends StatelessWidget {
               PopupMenuItem(
                 value: 'fail_save',
                 child: Text('actions.fail_next_save'.tr()),
+              ),
+              PopupMenuItem(
+                value: 'empty_state',
+                child: Text('actions.show_empty_state'.tr()),
               ),
               PopupMenuItem(
                 value: 'reset',

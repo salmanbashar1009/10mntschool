@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:notice_101/core/errors/failure.dart';
 import 'package:notice_101/core/errors/result.dart';
+import 'package:notice_101/core/network/internet_checker.dart';
 import 'package:notice_101/features/notices/data/datasources/mock_notice_adapter.dart';
 import 'package:notice_101/features/notices/data/datasources/notice_local_datasource.dart';
 import 'package:notice_101/features/notices/data/datasources/notice_remote_datasource.dart';
@@ -13,17 +14,23 @@ class NoticeRepositoryImpl implements NoticeRepository {
     required NoticeRemoteDatasource remoteDatasource,
     required NoticeLocalDatasource localDatasource,
     required this._mockAdapter,
+    this.internetChecker = const InternetChecker(),
   }) : _remote = remoteDatasource,
        _local = localDatasource;
 
   final NoticeRemoteDatasource _remote;
   final NoticeLocalDatasource _local;
   final MockNoticeAdapter _mockAdapter;
+  final InternetChecker internetChecker;
 
   @override
   Future<Result<List<NoticeEntity>>> getNotices({
     bool unreadOnly = false,
   }) async {
+    final hasInternet = await internetChecker.hasConnection();
+    if (!hasInternet) {
+      return const Err(Failure.network());
+    }
     try {
       final models = await _remote.fetchNotices(unreadOnly: unreadOnly);
       final persistedIds = _local.getReadIds();
@@ -46,6 +53,11 @@ class NoticeRepositoryImpl implements NoticeRepository {
 
   @override
   Future<Result<void>> markAsRead(String id) async {
+    final hasInternet = await internetChecker.hasConnection();
+    if (!hasInternet) {
+      await _local.removeReadId(id);
+      return const Err(Failure.network());
+    }
     try {
       await _remote.markAsRead(id);
       await _local.addReadId(id);
@@ -61,6 +73,10 @@ class NoticeRepositoryImpl implements NoticeRepository {
 
   @override
   Future<Result<int>> markAllAsRead() async {
+    final hasInternet = await internetChecker.hasConnection();
+    if (!hasInternet) {
+      return const Err(Failure.network());
+    }
     try {
       final updated = await _remote.markAllAsRead();
       await _local.addReadIds(_mockAdapter.allNoticeIds);

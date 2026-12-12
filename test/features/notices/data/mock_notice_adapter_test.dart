@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:notice_101/core/constants/api_constants.dart';
 import 'package:notice_101/core/errors/result.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_entity.dart';
+import 'package:notice_101/core/network/internet_checker.dart';
 import 'package:notice_101/features/notices/data/datasources/debug_failure_switch.dart';
 import 'package:notice_101/features/notices/data/datasources/mock_notice_adapter.dart';
 import 'package:notice_101/features/notices/data/datasources/notice_local_datasource.dart';
@@ -37,6 +38,13 @@ String _sampleJson() => jsonEncode({
   ],
 });
 
+class MockInternetChecker extends InternetChecker {
+  const MockInternetChecker();
+
+  @override
+  Future<bool> hasConnection() async => true;
+}
+
 void main() {
   late SharedPreferences prefs;
   late NoticeLocalDatasource local;
@@ -63,6 +71,7 @@ void main() {
       remoteDatasource: NoticeRemoteDatasource(dio),
       localDatasource: local,
       mockAdapter: adapter,
+      internetChecker: const MockInternetChecker(),
     );
   });
 
@@ -138,6 +147,7 @@ void main() {
       remoteDatasource: NoticeRemoteDatasource(freshDio),
       localDatasource: NoticeLocalDatasource(prefs),
       mockAdapter: freshAdapter,
+      internetChecker: const MockInternetChecker(),
     );
 
     final result = await freshRepo.getNotices();

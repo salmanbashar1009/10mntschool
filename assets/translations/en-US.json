@@ -11,6 +11,7 @@
     "fail_next_load": "Fail next load once",
     "fail_next_save": "Fail next save once",
     "toggle_theme": "Toggle theme",
+    "show_empty_state": "Simulate empty state",
     "reset_read_state": "Reset read state"
   },
   "filters": {

@@ -39,7 +39,7 @@ jobs:
 
       - name: Enforce 200-line limit on lib/*.dart
         run: |
-          violations=$(find lib -name '*.dart' ! -name '*.freezed.dart' ! -name '*.g.dart' -exec awk 'END { if (NR > 200) print FILENAME ": " NR " lines" }' {} +)
+          violations=$(find lib -name '*.dart' ! -name '*.freezed.dart' ! -name '*.g.dart' -exec awk 'END { if (NR > 200) print FILENAME ": " NR " lines" }' {} \;)
           if [ -n "$violations" ]; then
             echo "Files exceeding 200 lines:"
             echo "$violations"

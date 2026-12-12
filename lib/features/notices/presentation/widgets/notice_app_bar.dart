@@ -78,6 +78,16 @@ class NoticeAppBar extends StatelessWidget {
               );
             },
           ),
+          IconButton(
+            tooltip: 'actions.toggle_theme'.tr(),
+            icon: Icon(
+              theme.brightness == Brightness.dark
+                  ? Icons.light_mode_outlined
+                  : Icons.dark_mode_outlined,
+              size: 20,
+            ),
+            onPressed: onToggleTheme,
+          ),
           PopupMenuButton<String>(
             tooltip: 'actions.debug_menu'.tr(),
             icon: const Icon(Icons.more_vert, size: 20),

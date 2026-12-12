@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notice_board_state.dart';
@@ -9,6 +9,7 @@ part of 'notice_board_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$NoticeActionError {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeActionError);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeActionError);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'NoticeActionError()';
+    return 'NoticeActionError()';
 }
 
 
@@ -190,16 +191,18 @@ $MarkSingleReadErrorCopyWith<MarkSingleReadError> get copyWith => _$MarkSingleRe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarkSingleReadError&&(identical(other.noticeId, noticeId) || other.noticeId == noticeId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MarkSingleReadError&&(identical(other.noticeId, noticeId) || other.noticeId == noticeId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,noticeId);
+int get hashCode {
+    return Object.hash(runtimeType,noticeId);
+}
 
 @override
 String toString() {
-  return 'NoticeActionError.markSingleRead(noticeId: $noticeId)';
+    return 'NoticeActionError.markSingleRead(noticeId: $noticeId)';
 }
 
 
@@ -251,7 +254,7 @@ class MarkAllReadError implements NoticeActionError {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MarkAllReadError);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MarkAllReadError);
 }
 
 
@@ -260,7 +263,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'NoticeActionError.markAllRead()';
+    return 'NoticeActionError.markAllRead()';
 }
 
 
@@ -283,16 +286,21 @@ $NoticeBoardStateCopyWith<NoticeBoardState> get copyWith => _$NoticeBoardStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, notices)&&(identical(other.activeFilter, activeFilter) || other.activeFilter == activeFilter)&&(identical(other.expandedNoticeId, expandedNoticeId) || other.expandedNoticeId == expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, pendingReadIds)&&(identical(other.isMarkingAllRead, isMarkingAllRead) || other.isMarkingAllRead == isMarkingAllRead)&&(identical(other.snackbarError, snackbarError) || other.snackbarError == snackbarError));
+  final _this = this as NoticeBoardState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, _this.notices)&&(identical(other.activeFilter, _this.activeFilter) || other.activeFilter == _this.activeFilter)&&(identical(other.expandedNoticeId, _this.expandedNoticeId) || other.expandedNoticeId == _this.expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, _this.pendingReadIds)&&(identical(other.isMarkingAllRead, _this.isMarkingAllRead) || other.isMarkingAllRead == _this.isMarkingAllRead)&&(identical(other.snackbarError, _this.snackbarError) || other.snackbarError == _this.snackbarError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(notices),activeFilter,expandedNoticeId,const DeepCollectionEquality().hash(pendingReadIds),isMarkingAllRead,snackbarError);
+int get hashCode {
+  final _this = this as NoticeBoardState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.notices),_this.activeFilter,_this.expandedNoticeId,const DeepCollectionEquality().hash(_this.pendingReadIds),_this.isMarkingAllRead,_this.snackbarError);
+}
 
 @override
 String toString() {
-  return 'NoticeBoardState(notices: $notices, activeFilter: $activeFilter, expandedNoticeId: $expandedNoticeId, pendingReadIds: $pendingReadIds, isMarkingAllRead: $isMarkingAllRead, snackbarError: $snackbarError)';
+  final _this = this as NoticeBoardState;
+  return 'NoticeBoardState(notices: ${_this.notices}, activeFilter: ${_this.activeFilter}, expandedNoticeId: ${_this.expandedNoticeId}, pendingReadIds: ${_this.pendingReadIds}, isMarkingAllRead: ${_this.isMarkingAllRead}, snackbarError: ${_this.snackbarError})';
 }
 
 
@@ -321,7 +329,7 @@ class _$NoticeBoardStateCopyWithImpl<$Res>
 /// Create a copy of NoticeBoardState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? notices = null,Object? activeFilter = null,Object? expandedNoticeId = freezed,Object? pendingReadIds = null,Object? isMarkingAllRead = null,Object? snackbarError = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(NoticeBoardState(
 notices: null == notices ? _self.notices : notices // ignore: cast_nullable_to_non_nullable
 as List<NoticeEntity>,activeFilter: null == activeFilter ? _self.activeFilter : activeFilter // ignore: cast_nullable_to_non_nullable
 as NoticeFilter,expandedNoticeId: freezed == expandedNoticeId ? _self.expandedNoticeId : expandedNoticeId // ignore: cast_nullable_to_non_nullable
@@ -501,16 +509,18 @@ _$NoticeBoardStateCopyWith<_NoticeBoardState> get copyWith => __$NoticeBoardStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, notices)&&(identical(other.activeFilter, activeFilter) || other.activeFilter == activeFilter)&&(identical(other.expandedNoticeId, expandedNoticeId) || other.expandedNoticeId == expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, pendingReadIds)&&(identical(other.isMarkingAllRead, isMarkingAllRead) || other.isMarkingAllRead == isMarkingAllRead)&&(identical(other.snackbarError, snackbarError) || other.snackbarError == snackbarError));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, notices)&&(identical(other.activeFilter, activeFilter) || other.activeFilter == activeFilter)&&(identical(other.expandedNoticeId, expandedNoticeId) || other.expandedNoticeId == expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, pendingReadIds)&&(identical(other.isMarkingAllRead, isMarkingAllRead) || other.isMarkingAllRead == isMarkingAllRead)&&(identical(other.snackbarError, snackbarError) || other.snackbarError == snackbarError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(notices),activeFilter,expandedNoticeId,const DeepCollectionEquality().hash(pendingReadIds),isMarkingAllRead,snackbarError);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(notices),activeFilter,expandedNoticeId,const DeepCollectionEquality().hash(pendingReadIds),isMarkingAllRead,snackbarError);
+}
 
 @override
 String toString() {
-  return 'NoticeBoardState(notices: $notices, activeFilter: $activeFilter, expandedNoticeId: $expandedNoticeId, pendingReadIds: $pendingReadIds, isMarkingAllRead: $isMarkingAllRead, snackbarError: $snackbarError)';
+    return 'NoticeBoardState(notices: $notices, activeFilter: $activeFilter, expandedNoticeId: $expandedNoticeId, pendingReadIds: $pendingReadIds, isMarkingAllRead: $isMarkingAllRead, snackbarError: $snackbarError)';
 }
 
 

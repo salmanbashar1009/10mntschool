@@ -37,7 +37,7 @@ final class NoticeBoardNotifierProvider
 }
 
 String _$noticeBoardNotifierHash() =>
-    r'2ecb310fecb691411af39a23e4e5e14c73e74652';
+    r'0987c19c9fb335e9feeac2d022308e7a8ca15e2e';
 
 /// Manages notice loading, filtering, in-place expansion, and optimistic reads.
 
@@ -45,7 +45,7 @@ abstract class _$NoticeBoardNotifier extends $AsyncNotifier<NoticeBoardState> {
   FutureOr<NoticeBoardState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<NoticeBoardState>, NoticeBoardState>;
     final element =
@@ -56,6 +56,6 @@ abstract class _$NoticeBoardNotifier extends $AsyncNotifier<NoticeBoardState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

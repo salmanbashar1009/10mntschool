@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:notice_101/core/theme/app_spacing.dart';
 
 /// Expandable body section for [NoticeCard], including optional attachment chip.

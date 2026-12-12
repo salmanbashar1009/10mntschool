@@ -51,8 +51,10 @@ class NoticeRepositoryImpl implements NoticeRepository {
       await _local.addReadId(id);
       return const Success(null);
     } on DioException catch (e) {
+      await _local.removeReadId(id);
       return Err(_mapDioException(e));
     } catch (_) {
+      await _local.removeReadId(id);
       return const Err(Failure.cache());
     }
   }

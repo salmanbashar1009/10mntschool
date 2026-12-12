@@ -23,9 +23,7 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
 
   Future<void> refresh() async {
     final current = state.value;
-    if (current == null) {
-      state = const AsyncLoading();
-    }
+    state = const AsyncLoading();
     final result = await ref.read(getNoticesUseCaseProvider).call();
     switch (result) {
       case Success(data: final notices):
@@ -36,9 +34,7 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
           ),
         );
       case Err(failure: final failure):
-        if (current == null) {
-          state = AsyncError(failure, StackTrace.current);
-        }
+        state = AsyncError(failure, StackTrace.current);
     }
   }
 
@@ -160,11 +156,22 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     await refresh();
   }
 
-  void armLoadFailure() =>
-      ref.read(debugFailureSwitchProvider).armLoadFailure();
+  void armLoadFailure() {
+    ref.read(debugFailureSwitchProvider).armLoadFailure();
+    refresh();
+  }
 
-  void armSaveFailure() =>
-      ref.read(debugFailureSwitchProvider).armSaveFailure();
+  void armSaveFailure() {
+    ref.read(debugFailureSwitchProvider).armSaveFailure();
+    final current = state.value;
+    if (current == null) return;
+    if (current.unreadCount == 0) {
+      final restored = current.notices
+          .map((n) => n.copyWith(isRead: false))
+          .toList();
+      state = AsyncData(current.copyWith(notices: restored));
+    }
+  }
 
   List<NoticeEntity> _setNoticeRead(
     List<NoticeEntity> list,

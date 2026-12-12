@@ -21,6 +21,11 @@ class NoticeLocalDatasource {
     await _prefs.setStringList(AppConstants.readNoticeIdsKey, ids.toList());
   }
 
+  Future<void> removeReadId(String id) async {
+    final ids = getReadIds()..remove(id);
+    await _prefs.setStringList(AppConstants.readNoticeIdsKey, ids.toList());
+  }
+
   Future<void> clearReadIds() async {
     await _prefs.remove(AppConstants.readNoticeIdsKey);
   }

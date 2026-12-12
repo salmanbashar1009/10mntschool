@@ -110,7 +110,7 @@ class NoticesScreen extends ConsumerWidget {
         ),
       ),
     );
-    notifier.clearSnackbarError();
+    Future.microtask(() => notifier.clearSnackbarError());
   }
 
   void _showInfoSnackbar(BuildContext context, String message) {

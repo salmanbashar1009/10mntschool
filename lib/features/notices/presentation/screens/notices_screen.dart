@@ -26,6 +26,10 @@ class NoticesScreen extends ConsumerWidget {
       if (error != null && prev?.value?.snackbarError != error) {
         _showRollbackSnackbar(context, notifier, error);
       }
+      final feedback = next.value?.swipeFeedback;
+      if (feedback != null && prev?.value?.swipeFeedback != feedback) {
+        _showSwipeUndoSnackbar(context, notifier, feedback);
+      }
     });
 
     final boardState = asyncBoard.value;
@@ -69,6 +73,7 @@ class NoticesScreen extends ConsumerWidget {
                   boardState: data,
                   onRefresh: notifier.refresh,
                   onTapNotice: notifier.tapNotice,
+                  onSwipeToggleRead: notifier.swipeToggleRead,
                   onAttachmentTap: (notice) {
                     final label = notice.attachmentLabel ?? '';
                     _showInfoSnackbar(
@@ -116,6 +121,29 @@ class NoticesScreen extends ConsumerWidget {
       ),
     );
     Future.microtask(() => notifier.clearSnackbarError());
+  }
+
+  void _showSwipeUndoSnackbar(
+    BuildContext context,
+    NoticeBoardNotifier notifier,
+    NoticeSwipeFeedback feedback,
+  ) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    final msg = feedback.markedAsRead
+        ? 'errors.marked_read'.tr()
+        : 'errors.marked_unread'.tr();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        action: SnackBarAction(
+          label: 'actions.undo'.tr().toUpperCase(),
+          textColor: AppColors.snackbarRetry,
+          onPressed: () => notifier.undoSwipe(feedback),
+        ),
+      ),
+    );
+    Future.microtask(() => notifier.clearSwipeFeedback());
   }
 
   void _showInfoSnackbar(BuildContext context, String message) {

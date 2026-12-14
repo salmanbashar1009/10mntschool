@@ -13,6 +13,7 @@ import 'package:notice_101/features/notices/domain/repositories/notice_repositor
 import 'package:notice_101/features/notices/domain/usecases/get_notices_usecase.dart';
 import 'package:notice_101/features/notices/domain/usecases/mark_all_read_usecase.dart';
 import 'package:notice_101/features/notices/domain/usecases/mark_notice_read_usecase.dart';
+import 'package:notice_101/features/notices/domain/usecases/mark_notice_unread_usecase.dart';
 
 final debugFailureSwitchProvider = Provider<DebugFailureSwitch>(
   (ref) => DebugFailureSwitch(),
@@ -56,6 +57,10 @@ final getNoticesUseCaseProvider = Provider<GetNoticesUseCase>(
 
 final markNoticeReadUseCaseProvider = Provider<MarkNoticeReadUseCase>(
   (ref) => MarkNoticeReadUseCase(ref.watch(noticeRepositoryProvider)),
+);
+
+final markNoticeUnreadUseCaseProvider = Provider<MarkNoticeUnreadUseCase>(
+  (ref) => MarkNoticeUnreadUseCase(ref.watch(noticeRepositoryProvider)),
 );
 
 final markAllReadUseCaseProvider = Provider<MarkAllReadUseCase>(

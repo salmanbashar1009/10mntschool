@@ -22,6 +22,10 @@ class NoticeRemoteDatasource {
     await _dio.post<Map<String, dynamic>>(ApiConstants.markReadPath(id));
   }
 
+  Future<void> markAsUnread(String id) async {
+    await _dio.post<Map<String, dynamic>>(ApiConstants.markUnreadPath(id));
+  }
+
   Future<int> markAllAsRead() async {
     final response = await _dio.post<Map<String, dynamic>>(
       ApiConstants.readAllPath,

@@ -52,21 +52,30 @@ class NoticeRepositoryImpl implements NoticeRepository {
   }
 
   @override
-  Future<Result<void>> markAsRead(String id) async {
+  Future<Result<void>> markAsRead(String id) =>
+      _setReadStatus(id, isRead: true);
+
+  @override
+  Future<Result<void>> markAsUnread(String id) =>
+      _setReadStatus(id, isRead: false);
+
+  Future<Result<void>> _setReadStatus(String id, {required bool isRead}) async {
     final hasInternet = await internetChecker.hasConnection();
     if (!hasInternet) {
-      await _local.removeReadId(id);
       return const Err(Failure.network());
     }
     try {
-      await _remote.markAsRead(id);
-      await _local.addReadId(id);
+      if (isRead) {
+        await _remote.markAsRead(id);
+        await _local.addReadId(id);
+      } else {
+        await _remote.markAsUnread(id);
+        await _local.removeReadId(id);
+      }
       return const Success(null);
     } on DioException catch (e) {
-      await _local.removeReadId(id);
       return Err(_mapDioException(e));
     } catch (_) {
-      await _local.removeReadId(id);
       return const Err(Failure.cache());
     }
   }

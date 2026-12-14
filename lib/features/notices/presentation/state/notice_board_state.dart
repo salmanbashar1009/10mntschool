@@ -12,6 +12,15 @@ sealed class NoticeActionError with _$NoticeActionError {
   const factory NoticeActionError.markAllRead() = MarkAllReadError;
 }
 
+/// Represents a one-shot swipe feedback with an undo option.
+@freezed
+abstract class NoticeSwipeFeedback with _$NoticeSwipeFeedback {
+  const factory NoticeSwipeFeedback({
+    required String noticeId,
+    required bool markedAsRead,
+  }) = _NoticeSwipeFeedback;
+}
+
 /// Immutable UI state for the single-screen notice board.
 @Freezed(makeCollectionsUnmodifiable: false)
 abstract class NoticeBoardState with _$NoticeBoardState {
@@ -24,6 +33,7 @@ abstract class NoticeBoardState with _$NoticeBoardState {
     @Default(<String>{}) Set<String> pendingReadIds,
     @Default(false) bool isMarkingAllRead,
     NoticeActionError? snackbarError,
+    NoticeSwipeFeedback? swipeFeedback,
   }) = _NoticeBoardState;
 
   int get unreadCount => notices.where((n) => !n.isRead).length;

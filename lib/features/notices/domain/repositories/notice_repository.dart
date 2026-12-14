@@ -5,6 +5,7 @@ import 'package:notice_101/features/notices/domain/entities/notice_entity.dart';
 abstract interface class NoticeRepository {
   Future<Result<List<NoticeEntity>>> getNotices({bool unreadOnly = false});
   Future<Result<void>> markAsRead(String id);
+  Future<Result<void>> markAsUnread(String id);
   Future<Result<int>> markAllAsRead();
   Future<Result<void>> resetReadState();
 }

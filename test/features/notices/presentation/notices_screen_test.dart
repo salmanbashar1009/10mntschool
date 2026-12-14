@@ -205,4 +205,32 @@ void main() {
     expect(find.text('ক্লাসের সময় পরিবর্তন'), findsOneWidget);
     expect(find.text('নোটিশ বোর্ড'), findsOneWidget);
   });
+
+  testWidgets('swipe toggles read state and supports undo', (tester) async {
+    when(() => repo.getNotices(unreadOnly: false))
+        .thenAnswer((_) async => Success(_sampleNotices()));
+    when(() => repo.markAsRead('n_001'))
+        .thenAnswer((_) async => const Success(null));
+    when(() => repo.markAsUnread('n_001'))
+        .thenAnswer((_) async => const Success(null));
+
+    await _pumpApp(tester, repo: repo, prefs: prefs);
+    await tester.pumpAndSettle();
+
+    expect(find.text('New'), findsOneWidget);
+
+    await tester.drag(find.text('Class rescheduled'), const Offset(400, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('New'), findsNothing);
+    expect(find.text('Marked as read'), findsOneWidget);
+    expect(find.text('UNDO'), findsOneWidget);
+
+    await tester.tap(find.text('UNDO'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('New'), findsOneWidget);
+    verify(() => repo.markAsRead('n_001')).called(1);
+    verify(() => repo.markAsUnread('n_001')).called(1);
+  });
 }

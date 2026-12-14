@@ -37,7 +37,7 @@ final class NoticeBoardNotifierProvider
 }
 
 String _$noticeBoardNotifierHash() =>
-    r'0987c19c9fb335e9feeac2d022308e7a8ca15e2e';
+    r'f68ea9a6e3fb8a77ae0aecaa6b0287348a2a4f54';
 
 /// Manages notice loading, filtering, in-place expansion, and optimistic reads.
 

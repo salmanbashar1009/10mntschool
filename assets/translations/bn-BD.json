@@ -4,6 +4,8 @@
   },
   "actions": {
     "mark_all_read": "সব পঠিত করুন",
+    "mark_read": "পঠিত করুন",
+    "mark_unread": "অপঠিত করুন",
     "retry": "আবার চেষ্টা করুন",
     "undo": "পূর্বাবস্থায়",
     "language": "EN",

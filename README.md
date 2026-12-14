@@ -7,7 +7,8 @@ A single-screen bilingual (English & Bangla) student notice board built with Flu
 ## Features
 
 - **Notice Listing & Filtering**: `All`, `Unread`, `Exams`, `Classes`, and `General` filter chips with live unread count badge and pull-to-refresh.
-- **In-Place Expansion**: Tapping a notice expands it smoothly in place without navigating to a separate detail screen.
+- **Swipe to Mark Read / Unread with Undo**: Swipe any notice card left or right to toggle its read state with an instant **Undo** snackbar.
+- **In-Place Expansion & Attachment Chip**: Tapping a notice expands it smoothly in place without navigating to a separate detail screen, showing an attachment chip when a link is present.
 - **Optimistic Mark-as-Read & Rollback**: Opening an unread notice marks it read immediately and decrements the unread badge. If saving fails, it rolls back to unread and shows a snackbar with a **Retry** action.
 - **Mark All Read**: Optimistically marks all notices read with full rollback and duplicate-tap protection.
 - **Local Persistence**: Read flags are persisted in `SharedPreferences` and restored across app restarts.
@@ -89,11 +90,12 @@ flutter test integration_test -d windows
 1. **Dio `HttpClientAdapter` (`MockNoticeAdapter`)**: Implements all 4 mock endpoints (`GET /notices`, `GET /notices?filter=unread`, `POST /notices/{id}/read`, `POST /notices/read-all`) with in-memory state synchronized with `SharedPreferences`.
 2. **Disabled Riverpod 3 Auto-Retry on `NoticeBoardNotifier`**: Riverpod 3 retries failing providers automatically by default; disabling auto-retry ensures the explicit Error + `Retry` UI is shown deterministically when a load fails.
 3. **What was cut / future improvements**:
-   - Swipe-to-mark-read/unread with undo (BON-002) was omitted to keep card interactions focused on in-place expansion.
-   - Real backend pagination and push notifications would be added next with more time.
+   - All core and bonus requirements (including category filter chips, attachment chips, and swipe-to-toggle read/unread with undo) are implemented.
+   - Real backend pagination, downloadable attachments via `url_launcher`, and push notifications would be added next with more time.
 4. **Known Limitations**:
    - `flutter test integration_test` on Android currently fails during Gradle compilation due to an upstream AGP 9.1 / Flutter 3.47.4 `integration_test` plugin issue (`Unresolved reference 'flutter'`); the integration test passes on Windows desktop (`flutter test integration_test -d windows`).
-   - Phone screenshots and the 30-second screen recording are not bundled in the repository and should be captured on a target device/emulator during final handoff.
+5. **AI Usage Log**:
+   - All prompts used during development are recorded chronologically in [AI_USAGE.md](AI_USAGE.md).
 
 ---
 

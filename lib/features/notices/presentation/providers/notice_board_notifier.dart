@@ -1,8 +1,8 @@
 import 'package:notice_101/app/providers/notice_di_providers.dart';
 import 'package:notice_101/core/errors/result.dart';
-import 'package:notice_101/features/notices/domain/entities/notice_entity.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_filter.dart';
 import 'package:notice_101/features/notices/presentation/state/notice_board_state.dart';
+import 'package:notice_101/features/notices/presentation/state/notice_list_x.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'notice_board_notifier.g.dart';
@@ -58,43 +58,67 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
       return;
     }
 
-    await _optimisticMarkRead(current, id, nextExpanded);
+    await _optimisticSetRead(id, targetRead: true, expandedId: nextExpanded);
   }
 
-  Future<void> retryMarkAsRead(String id) async {
+  Future<void> retryMarkAsRead(String id) =>
+      _optimisticSetRead(id, targetRead: true);
+
+  Future<void> swipeToggleRead(String id) async {
+    final notices = state.value?.notices;
+    if (notices == null) return;
+    final idx = notices.indexWhere((n) => n.id == id);
+    if (idx == -1) return;
+    await _optimisticSetRead(
+      id,
+      targetRead: !notices[idx].isRead,
+      showUndo: true,
+    );
+  }
+
+  Future<void> undoSwipe(NoticeSwipeFeedback feedback) =>
+      _optimisticSetRead(feedback.noticeId, targetRead: !feedback.markedAsRead);
+
+  Future<void> _optimisticSetRead(
+    String id, {
+    required bool targetRead,
+    String? expandedId,
+    bool showUndo = false,
+  }) async {
     final current = state.value;
     if (current == null || current.pendingReadIds.contains(id)) return;
-    await _optimisticMarkRead(current, id, current.expandedNoticeId);
-  }
 
-  Future<void> _optimisticMarkRead(
-    NoticeBoardState current,
-    String id,
-    String? expandedId,
-  ) async {
-    final updatedNotices = _setNoticeRead(current.notices, id, true);
-    final pending = <String>{...current.pendingReadIds, id};
     state = AsyncData(
       current.copyWith(
-        notices: updatedNotices,
-        expandedNoticeId: expandedId,
-        pendingReadIds: pending,
+        notices: current.notices.withReadStatus(id, targetRead),
+        expandedNoticeId: expandedId ?? current.expandedNoticeId,
+        pendingReadIds: {...current.pendingReadIds, id},
         snackbarError: null,
+        swipeFeedback: null,
       ),
     );
 
-    final result = await ref.read(markNoticeReadUseCaseProvider).call(id);
+    final result = targetRead
+        ? await ref.read(markNoticeReadUseCaseProvider).call(id)
+        : await ref.read(markNoticeUnreadUseCaseProvider).call(id);
     final latest = state.value;
     if (latest == null) return;
 
     final nextPending = <String>{...latest.pendingReadIds}..remove(id);
     switch (result) {
       case Success():
-        state = AsyncData(latest.copyWith(pendingReadIds: nextPending));
+        state = AsyncData(
+          latest.copyWith(
+            pendingReadIds: nextPending,
+            swipeFeedback: showUndo
+                ? NoticeSwipeFeedback(noticeId: id, markedAsRead: targetRead)
+                : null,
+          ),
+        );
       case Err():
         state = AsyncData(
           latest.copyWith(
-            notices: _setNoticeRead(latest.notices, id, false),
+            notices: latest.notices.withReadStatus(id, !targetRead),
             pendingReadIds: nextPending,
             snackbarError: NoticeActionError.markSingleRead(noticeId: id),
           ),
@@ -111,13 +135,9 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     }
 
     final previousNotices = current.notices;
-    final optimisticNotices = previousNotices
-        .map((n) => n.isRead ? n : n.copyWith(isRead: true))
-        .toList();
-
     state = AsyncData(
       current.copyWith(
-        notices: optimisticNotices,
+        notices: previousNotices.allMarkedRead(),
         isMarkingAllRead: true,
         snackbarError: null,
       ),
@@ -131,13 +151,9 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
       case Success():
         state = AsyncData(latest.copyWith(isMarkingAllRead: false));
       case Err():
-        final previousMap = {for (final n in previousNotices) n.id: n.isRead};
-        final rolledBack = latest.notices
-            .map((n) => n.copyWith(isRead: previousMap[n.id] ?? n.isRead))
-            .toList();
         state = AsyncData(
           latest.copyWith(
-            notices: rolledBack,
+            notices: latest.notices.rolledBackFrom(previousNotices),
             isMarkingAllRead: false,
             snackbarError: const NoticeActionError.markAllRead(),
           ),
@@ -147,8 +163,16 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
 
   void clearSnackbarError() {
     final current = state.value;
-    if (current == null || current.snackbarError == null) return;
-    state = AsyncData(current.copyWith(snackbarError: null));
+    if (current?.snackbarError != null) {
+      state = AsyncData(current!.copyWith(snackbarError: null));
+    }
+  }
+
+  void clearSwipeFeedback() {
+    final current = state.value;
+    if (current?.swipeFeedback != null) {
+      state = AsyncData(current!.copyWith(swipeFeedback: null));
+    }
   }
 
   Future<void> resetReadState() async {
@@ -158,8 +182,7 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
 
   void clearAllNoticesForEmptyStateTest() {
     final current = state.value;
-    if (current == null) return;
-    state = AsyncData(current.copyWith(notices: const []));
+    if (current != null) state = AsyncData(current.copyWith(notices: const []));
   }
 
   void armLoadFailure() {
@@ -170,23 +193,10 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
   void armSaveFailure() {
     ref.read(debugFailureSwitchProvider).armSaveFailure();
     final current = state.value;
-    if (current == null) return;
-    if (current.unreadCount == 0) {
-      final restored = current.notices
-          .map((n) => n.copyWith(isRead: false))
-          .toList();
-      state = AsyncData(current.copyWith(notices: restored));
+    if (current != null && current.unreadCount == 0) {
+      state = AsyncData(
+        current.copyWith(notices: current.notices.allMarkedUnread()),
+      );
     }
-  }
-
-  List<NoticeEntity> _setNoticeRead(
-    List<NoticeEntity> list,
-    String id,
-    bool isRead,
-  ) {
-    return [
-      for (final n in list)
-        if (n.id == id) n.copyWith(isRead: isRead) else n,
-    ];
   }
 }

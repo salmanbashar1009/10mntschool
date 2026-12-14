@@ -4,6 +4,8 @@
   },
   "actions": {
     "mark_all_read": "Mark all read",
+    "mark_read": "Mark read",
+    "mark_unread": "Mark unread",
     "retry": "Retry",
     "undo": "Undo",
     "language": "বাংলা",

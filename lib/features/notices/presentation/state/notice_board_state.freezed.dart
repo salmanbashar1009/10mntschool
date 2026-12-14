@@ -273,9 +273,276 @@ String toString() {
 
 
 /// @nodoc
+mixin _$NoticeSwipeFeedback {
+
+ String get noticeId; bool get markedAsRead;
+/// Create a copy of NoticeSwipeFeedback
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NoticeSwipeFeedbackCopyWith<NoticeSwipeFeedback> get copyWith => _$NoticeSwipeFeedbackCopyWithImpl<NoticeSwipeFeedback>(this as NoticeSwipeFeedback, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as NoticeSwipeFeedback;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeSwipeFeedback&&(identical(other.noticeId, _this.noticeId) || other.noticeId == _this.noticeId)&&(identical(other.markedAsRead, _this.markedAsRead) || other.markedAsRead == _this.markedAsRead));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as NoticeSwipeFeedback;
+  return Object.hash(runtimeType,_this.noticeId,_this.markedAsRead);
+}
+
+@override
+String toString() {
+  final _this = this as NoticeSwipeFeedback;
+  return 'NoticeSwipeFeedback(noticeId: ${_this.noticeId}, markedAsRead: ${_this.markedAsRead})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $NoticeSwipeFeedbackCopyWith<$Res>  {
+  factory $NoticeSwipeFeedbackCopyWith(NoticeSwipeFeedback value, $Res Function(NoticeSwipeFeedback) _then) = _$NoticeSwipeFeedbackCopyWithImpl;
+@useResult
+$Res call({
+ String noticeId, bool markedAsRead
+});
+
+
+
+
+}
+/// @nodoc
+class _$NoticeSwipeFeedbackCopyWithImpl<$Res>
+    implements $NoticeSwipeFeedbackCopyWith<$Res> {
+  _$NoticeSwipeFeedbackCopyWithImpl(this._self, this._then);
+
+  final NoticeSwipeFeedback _self;
+  final $Res Function(NoticeSwipeFeedback) _then;
+
+/// Create a copy of NoticeSwipeFeedback
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? noticeId = null,Object? markedAsRead = null,}) {
+  return _then(NoticeSwipeFeedback(
+noticeId: null == noticeId ? _self.noticeId : noticeId // ignore: cast_nullable_to_non_nullable
+as String,markedAsRead: null == markedAsRead ? _self.markedAsRead : markedAsRead // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [NoticeSwipeFeedback].
+extension NoticeSwipeFeedbackPatterns on NoticeSwipeFeedback {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _NoticeSwipeFeedback value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _NoticeSwipeFeedback() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _NoticeSwipeFeedback value)  $default,){
+final _that = this;
+switch (_that) {
+case _NoticeSwipeFeedback():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _NoticeSwipeFeedback value)?  $default,){
+final _that = this;
+switch (_that) {
+case _NoticeSwipeFeedback() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String noticeId,  bool markedAsRead)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _NoticeSwipeFeedback() when $default != null:
+return $default(_that.noticeId,_that.markedAsRead);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String noticeId,  bool markedAsRead)  $default,) {final _that = this;
+switch (_that) {
+case _NoticeSwipeFeedback():
+return $default(_that.noticeId,_that.markedAsRead);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String noticeId,  bool markedAsRead)?  $default,) {final _that = this;
+switch (_that) {
+case _NoticeSwipeFeedback() when $default != null:
+return $default(_that.noticeId,_that.markedAsRead);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _NoticeSwipeFeedback implements NoticeSwipeFeedback {
+  const _NoticeSwipeFeedback({required this.noticeId, required this.markedAsRead});
+  
+
+@override final  String noticeId;
+@override final  bool markedAsRead;
+
+/// Create a copy of NoticeSwipeFeedback
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NoticeSwipeFeedbackCopyWith<_NoticeSwipeFeedback> get copyWith => __$NoticeSwipeFeedbackCopyWithImpl<_NoticeSwipeFeedback>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeSwipeFeedback&&(identical(other.noticeId, noticeId) || other.noticeId == noticeId)&&(identical(other.markedAsRead, markedAsRead) || other.markedAsRead == markedAsRead));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,noticeId,markedAsRead);
+}
+
+@override
+String toString() {
+    return 'NoticeSwipeFeedback(noticeId: $noticeId, markedAsRead: $markedAsRead)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NoticeSwipeFeedbackCopyWith<$Res> implements $NoticeSwipeFeedbackCopyWith<$Res> {
+  factory _$NoticeSwipeFeedbackCopyWith(_NoticeSwipeFeedback value, $Res Function(_NoticeSwipeFeedback) _then) = __$NoticeSwipeFeedbackCopyWithImpl;
+@override @useResult
+$Res call({
+ String noticeId, bool markedAsRead
+});
+
+
+
+
+}
+/// @nodoc
+class __$NoticeSwipeFeedbackCopyWithImpl<$Res>
+    implements _$NoticeSwipeFeedbackCopyWith<$Res> {
+  __$NoticeSwipeFeedbackCopyWithImpl(this._self, this._then);
+
+  final _NoticeSwipeFeedback _self;
+  final $Res Function(_NoticeSwipeFeedback) _then;
+
+/// Create a copy of NoticeSwipeFeedback
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? noticeId = null,Object? markedAsRead = null,}) {
+  return _then(_NoticeSwipeFeedback(
+noticeId: null == noticeId ? _self.noticeId : noticeId // ignore: cast_nullable_to_non_nullable
+as String,markedAsRead: null == markedAsRead ? _self.markedAsRead : markedAsRead // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$NoticeBoardState {
 
- List<NoticeEntity> get notices; NoticeFilter get activeFilter; String? get expandedNoticeId; Set<String> get pendingReadIds; bool get isMarkingAllRead; NoticeActionError? get snackbarError;
+ List<NoticeEntity> get notices; NoticeFilter get activeFilter; String? get expandedNoticeId; Set<String> get pendingReadIds; bool get isMarkingAllRead; NoticeActionError? get snackbarError; NoticeSwipeFeedback? get swipeFeedback;
 /// Create a copy of NoticeBoardState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -287,20 +554,20 @@ $NoticeBoardStateCopyWith<NoticeBoardState> get copyWith => _$NoticeBoardStateCo
 @override
 bool operator ==(Object other) {
   final _this = this as NoticeBoardState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, _this.notices)&&(identical(other.activeFilter, _this.activeFilter) || other.activeFilter == _this.activeFilter)&&(identical(other.expandedNoticeId, _this.expandedNoticeId) || other.expandedNoticeId == _this.expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, _this.pendingReadIds)&&(identical(other.isMarkingAllRead, _this.isMarkingAllRead) || other.isMarkingAllRead == _this.isMarkingAllRead)&&(identical(other.snackbarError, _this.snackbarError) || other.snackbarError == _this.snackbarError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, _this.notices)&&(identical(other.activeFilter, _this.activeFilter) || other.activeFilter == _this.activeFilter)&&(identical(other.expandedNoticeId, _this.expandedNoticeId) || other.expandedNoticeId == _this.expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, _this.pendingReadIds)&&(identical(other.isMarkingAllRead, _this.isMarkingAllRead) || other.isMarkingAllRead == _this.isMarkingAllRead)&&(identical(other.snackbarError, _this.snackbarError) || other.snackbarError == _this.snackbarError)&&(identical(other.swipeFeedback, _this.swipeFeedback) || other.swipeFeedback == _this.swipeFeedback));
 }
 
 
 @override
 int get hashCode {
   final _this = this as NoticeBoardState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.notices),_this.activeFilter,_this.expandedNoticeId,const DeepCollectionEquality().hash(_this.pendingReadIds),_this.isMarkingAllRead,_this.snackbarError);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.notices),_this.activeFilter,_this.expandedNoticeId,const DeepCollectionEquality().hash(_this.pendingReadIds),_this.isMarkingAllRead,_this.snackbarError,_this.swipeFeedback);
 }
 
 @override
 String toString() {
   final _this = this as NoticeBoardState;
-  return 'NoticeBoardState(notices: ${_this.notices}, activeFilter: ${_this.activeFilter}, expandedNoticeId: ${_this.expandedNoticeId}, pendingReadIds: ${_this.pendingReadIds}, isMarkingAllRead: ${_this.isMarkingAllRead}, snackbarError: ${_this.snackbarError})';
+  return 'NoticeBoardState(notices: ${_this.notices}, activeFilter: ${_this.activeFilter}, expandedNoticeId: ${_this.expandedNoticeId}, pendingReadIds: ${_this.pendingReadIds}, isMarkingAllRead: ${_this.isMarkingAllRead}, snackbarError: ${_this.snackbarError}, swipeFeedback: ${_this.swipeFeedback})';
 }
 
 
@@ -311,11 +578,11 @@ abstract mixin class $NoticeBoardStateCopyWith<$Res>  {
   factory $NoticeBoardStateCopyWith(NoticeBoardState value, $Res Function(NoticeBoardState) _then) = _$NoticeBoardStateCopyWithImpl;
 @useResult
 $Res call({
- List<NoticeEntity> notices, NoticeFilter activeFilter, String? expandedNoticeId, Set<String> pendingReadIds, bool isMarkingAllRead, NoticeActionError? snackbarError
+ List<NoticeEntity> notices, NoticeFilter activeFilter, String? expandedNoticeId, Set<String> pendingReadIds, bool isMarkingAllRead, NoticeActionError? snackbarError, NoticeSwipeFeedback? swipeFeedback
 });
 
 
-$NoticeActionErrorCopyWith<$Res>? get snackbarError;
+$NoticeActionErrorCopyWith<$Res>? get snackbarError;$NoticeSwipeFeedbackCopyWith<$Res>? get swipeFeedback;
 
 }
 /// @nodoc
@@ -328,7 +595,7 @@ class _$NoticeBoardStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticeBoardState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? notices = null,Object? activeFilter = null,Object? expandedNoticeId = freezed,Object? pendingReadIds = null,Object? isMarkingAllRead = null,Object? snackbarError = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? notices = null,Object? activeFilter = null,Object? expandedNoticeId = freezed,Object? pendingReadIds = null,Object? isMarkingAllRead = null,Object? snackbarError = freezed,Object? swipeFeedback = freezed,}) {
   return _then(NoticeBoardState(
 notices: null == notices ? _self.notices : notices // ignore: cast_nullable_to_non_nullable
 as List<NoticeEntity>,activeFilter: null == activeFilter ? _self.activeFilter : activeFilter // ignore: cast_nullable_to_non_nullable
@@ -336,7 +603,8 @@ as NoticeFilter,expandedNoticeId: freezed == expandedNoticeId ? _self.expandedNo
 as String?,pendingReadIds: null == pendingReadIds ? _self.pendingReadIds : pendingReadIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,isMarkingAllRead: null == isMarkingAllRead ? _self.isMarkingAllRead : isMarkingAllRead // ignore: cast_nullable_to_non_nullable
 as bool,snackbarError: freezed == snackbarError ? _self.snackbarError : snackbarError // ignore: cast_nullable_to_non_nullable
-as NoticeActionError?,
+as NoticeActionError?,swipeFeedback: freezed == swipeFeedback ? _self.swipeFeedback : swipeFeedback // ignore: cast_nullable_to_non_nullable
+as NoticeSwipeFeedback?,
   ));
 }
 /// Create a copy of NoticeBoardState
@@ -350,6 +618,18 @@ $NoticeActionErrorCopyWith<$Res>? get snackbarError {
 
   return $NoticeActionErrorCopyWith<$Res>(_self.snackbarError!, (value) {
     return _then(_self.copyWith(snackbarError: value));
+  });
+}/// Create a copy of NoticeBoardState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoticeSwipeFeedbackCopyWith<$Res>? get swipeFeedback {
+    if (_self.swipeFeedback == null) {
+    return null;
+  }
+
+  return $NoticeSwipeFeedbackCopyWith<$Res>(_self.swipeFeedback!, (value) {
+    return _then(_self.copyWith(swipeFeedback: value));
   });
 }
 }
@@ -433,10 +713,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<NoticeEntity> notices,  NoticeFilter activeFilter,  String? expandedNoticeId,  Set<String> pendingReadIds,  bool isMarkingAllRead,  NoticeActionError? snackbarError)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<NoticeEntity> notices,  NoticeFilter activeFilter,  String? expandedNoticeId,  Set<String> pendingReadIds,  bool isMarkingAllRead,  NoticeActionError? snackbarError,  NoticeSwipeFeedback? swipeFeedback)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoticeBoardState() when $default != null:
-return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pendingReadIds,_that.isMarkingAllRead,_that.snackbarError);case _:
+return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pendingReadIds,_that.isMarkingAllRead,_that.snackbarError,_that.swipeFeedback);case _:
   return orElse();
 
 }
@@ -454,10 +734,10 @@ return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pe
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<NoticeEntity> notices,  NoticeFilter activeFilter,  String? expandedNoticeId,  Set<String> pendingReadIds,  bool isMarkingAllRead,  NoticeActionError? snackbarError)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<NoticeEntity> notices,  NoticeFilter activeFilter,  String? expandedNoticeId,  Set<String> pendingReadIds,  bool isMarkingAllRead,  NoticeActionError? snackbarError,  NoticeSwipeFeedback? swipeFeedback)  $default,) {final _that = this;
 switch (_that) {
 case _NoticeBoardState():
-return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pendingReadIds,_that.isMarkingAllRead,_that.snackbarError);case _:
+return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pendingReadIds,_that.isMarkingAllRead,_that.snackbarError,_that.swipeFeedback);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -474,10 +754,10 @@ return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pe
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<NoticeEntity> notices,  NoticeFilter activeFilter,  String? expandedNoticeId,  Set<String> pendingReadIds,  bool isMarkingAllRead,  NoticeActionError? snackbarError)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<NoticeEntity> notices,  NoticeFilter activeFilter,  String? expandedNoticeId,  Set<String> pendingReadIds,  bool isMarkingAllRead,  NoticeActionError? snackbarError,  NoticeSwipeFeedback? swipeFeedback)?  $default,) {final _that = this;
 switch (_that) {
 case _NoticeBoardState() when $default != null:
-return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pendingReadIds,_that.isMarkingAllRead,_that.snackbarError);case _:
+return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pendingReadIds,_that.isMarkingAllRead,_that.snackbarError,_that.swipeFeedback);case _:
   return null;
 
 }
@@ -489,7 +769,7 @@ return $default(_that.notices,_that.activeFilter,_that.expandedNoticeId,_that.pe
 
 
 class _NoticeBoardState extends NoticeBoardState {
-  const _NoticeBoardState({required this.notices, this.activeFilter = NoticeFilter.all, this.expandedNoticeId, this.pendingReadIds = const <String>{}, this.isMarkingAllRead = false, this.snackbarError}): super._();
+  const _NoticeBoardState({required this.notices, this.activeFilter = NoticeFilter.all, this.expandedNoticeId, this.pendingReadIds = const <String>{}, this.isMarkingAllRead = false, this.snackbarError, this.swipeFeedback}): super._();
   
 
 @override final  List<NoticeEntity> notices;
@@ -498,6 +778,7 @@ class _NoticeBoardState extends NoticeBoardState {
 @override@JsonKey() final  Set<String> pendingReadIds;
 @override@JsonKey() final  bool isMarkingAllRead;
 @override final  NoticeActionError? snackbarError;
+@override final  NoticeSwipeFeedback? swipeFeedback;
 
 /// Create a copy of NoticeBoardState
 /// with the given fields replaced by the non-null parameter values.
@@ -509,18 +790,18 @@ _$NoticeBoardStateCopyWith<_NoticeBoardState> get copyWith => __$NoticeBoardStat
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, notices)&&(identical(other.activeFilter, activeFilter) || other.activeFilter == activeFilter)&&(identical(other.expandedNoticeId, expandedNoticeId) || other.expandedNoticeId == expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, pendingReadIds)&&(identical(other.isMarkingAllRead, isMarkingAllRead) || other.isMarkingAllRead == isMarkingAllRead)&&(identical(other.snackbarError, snackbarError) || other.snackbarError == snackbarError));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeBoardState&&const DeepCollectionEquality().equals(other.notices, notices)&&(identical(other.activeFilter, activeFilter) || other.activeFilter == activeFilter)&&(identical(other.expandedNoticeId, expandedNoticeId) || other.expandedNoticeId == expandedNoticeId)&&const DeepCollectionEquality().equals(other.pendingReadIds, pendingReadIds)&&(identical(other.isMarkingAllRead, isMarkingAllRead) || other.isMarkingAllRead == isMarkingAllRead)&&(identical(other.snackbarError, snackbarError) || other.snackbarError == snackbarError)&&(identical(other.swipeFeedback, swipeFeedback) || other.swipeFeedback == swipeFeedback));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(notices),activeFilter,expandedNoticeId,const DeepCollectionEquality().hash(pendingReadIds),isMarkingAllRead,snackbarError);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(notices),activeFilter,expandedNoticeId,const DeepCollectionEquality().hash(pendingReadIds),isMarkingAllRead,snackbarError,swipeFeedback);
 }
 
 @override
 String toString() {
-    return 'NoticeBoardState(notices: $notices, activeFilter: $activeFilter, expandedNoticeId: $expandedNoticeId, pendingReadIds: $pendingReadIds, isMarkingAllRead: $isMarkingAllRead, snackbarError: $snackbarError)';
+    return 'NoticeBoardState(notices: $notices, activeFilter: $activeFilter, expandedNoticeId: $expandedNoticeId, pendingReadIds: $pendingReadIds, isMarkingAllRead: $isMarkingAllRead, snackbarError: $snackbarError, swipeFeedback: $swipeFeedback)';
 }
 
 
@@ -531,11 +812,11 @@ abstract mixin class _$NoticeBoardStateCopyWith<$Res> implements $NoticeBoardSta
   factory _$NoticeBoardStateCopyWith(_NoticeBoardState value, $Res Function(_NoticeBoardState) _then) = __$NoticeBoardStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<NoticeEntity> notices, NoticeFilter activeFilter, String? expandedNoticeId, Set<String> pendingReadIds, bool isMarkingAllRead, NoticeActionError? snackbarError
+ List<NoticeEntity> notices, NoticeFilter activeFilter, String? expandedNoticeId, Set<String> pendingReadIds, bool isMarkingAllRead, NoticeActionError? snackbarError, NoticeSwipeFeedback? swipeFeedback
 });
 
 
-@override $NoticeActionErrorCopyWith<$Res>? get snackbarError;
+@override $NoticeActionErrorCopyWith<$Res>? get snackbarError;@override $NoticeSwipeFeedbackCopyWith<$Res>? get swipeFeedback;
 
 }
 /// @nodoc
@@ -548,7 +829,7 @@ class __$NoticeBoardStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticeBoardState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? notices = null,Object? activeFilter = null,Object? expandedNoticeId = freezed,Object? pendingReadIds = null,Object? isMarkingAllRead = null,Object? snackbarError = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? notices = null,Object? activeFilter = null,Object? expandedNoticeId = freezed,Object? pendingReadIds = null,Object? isMarkingAllRead = null,Object? snackbarError = freezed,Object? swipeFeedback = freezed,}) {
   return _then(_NoticeBoardState(
 notices: null == notices ? _self.notices : notices // ignore: cast_nullable_to_non_nullable
 as List<NoticeEntity>,activeFilter: null == activeFilter ? _self.activeFilter : activeFilter // ignore: cast_nullable_to_non_nullable
@@ -556,7 +837,8 @@ as NoticeFilter,expandedNoticeId: freezed == expandedNoticeId ? _self.expandedNo
 as String?,pendingReadIds: null == pendingReadIds ? _self.pendingReadIds : pendingReadIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,isMarkingAllRead: null == isMarkingAllRead ? _self.isMarkingAllRead : isMarkingAllRead // ignore: cast_nullable_to_non_nullable
 as bool,snackbarError: freezed == snackbarError ? _self.snackbarError : snackbarError // ignore: cast_nullable_to_non_nullable
-as NoticeActionError?,
+as NoticeActionError?,swipeFeedback: freezed == swipeFeedback ? _self.swipeFeedback : swipeFeedback // ignore: cast_nullable_to_non_nullable
+as NoticeSwipeFeedback?,
   ));
 }
 
@@ -571,6 +853,18 @@ $NoticeActionErrorCopyWith<$Res>? get snackbarError {
 
   return $NoticeActionErrorCopyWith<$Res>(_self.snackbarError!, (value) {
     return _then(_self.copyWith(snackbarError: value));
+  });
+}/// Create a copy of NoticeBoardState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoticeSwipeFeedbackCopyWith<$Res>? get swipeFeedback {
+    if (_self.swipeFeedback == null) {
+    return null;
+  }
+
+  return $NoticeSwipeFeedbackCopyWith<$Res>(_self.swipeFeedback!, (value) {
+    return _then(_self.copyWith(swipeFeedback: value));
   });
 }
 }

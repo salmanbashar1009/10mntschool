@@ -64,9 +64,9 @@ class MockNoticeAdapter implements HttpClientAdapter {
     }
     if (method == 'POST' &&
         path.startsWith('/notices/') &&
-        path.endsWith('/read')) {
+        (path.endsWith('/read') || path.endsWith('/unread'))) {
       final id = path.split('/')[2];
-      return _handleMarkRead(id);
+      return _handleSetRead(id, isRead: path.endsWith('/read'));
     }
     return _jsonResponse(404, {'error': 'Not found'});
   }
@@ -88,7 +88,7 @@ class MockNoticeAdapter implements HttpClientAdapter {
     });
   }
 
-  Future<ResponseBody> _handleMarkRead(String id) async {
+  Future<ResponseBody> _handleSetRead(String id, {required bool isRead}) async {
     if (saveDelay > Duration.zero) await Future<void>.delayed(saveDelay);
     if (_failureSwitch.consumeSaveFailure()) {
       return _jsonResponse(503, {'error': 'Simulated save failure'});
@@ -96,8 +96,8 @@ class MockNoticeAdapter implements HttpClientAdapter {
     await _ensureInitialized();
     for (final notice in _memoryNotices!) {
       if (notice['id'] == id) {
-        notice['is_read'] = true;
-        return _jsonResponse(200, {'id': id, 'is_read': true});
+        notice['is_read'] = isRead;
+        return _jsonResponse(200, {'id': id, 'is_read': isRead});
       }
     }
     return _jsonResponse(404, {'error': 'Notice not found'});

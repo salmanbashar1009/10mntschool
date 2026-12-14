@@ -38,11 +38,8 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     }
   }
 
-  void setFilter(NoticeFilter filter) {
-    final current = state.value;
-    if (current == null) return;
-    state = AsyncData(current.copyWith(activeFilter: filter));
-  }
+  void setFilter(NoticeFilter filter) =>
+      _updateIfLoaded((s) => s.copyWith(activeFilter: filter));
 
   Future<void> tapNotice(String id) async {
     final current = state.value;
@@ -161,29 +158,24 @@ class NoticeBoardNotifier extends _$NoticeBoardNotifier {
     }
   }
 
-  void clearSnackbarError() {
+  void _updateIfLoaded(NoticeBoardState Function(NoticeBoardState) transform) {
     final current = state.value;
-    if (current?.snackbarError != null) {
-      state = AsyncData(current!.copyWith(snackbarError: null));
-    }
+    if (current != null) state = AsyncData(transform(current));
   }
 
-  void clearSwipeFeedback() {
-    final current = state.value;
-    if (current?.swipeFeedback != null) {
-      state = AsyncData(current!.copyWith(swipeFeedback: null));
-    }
-  }
+  void clearSnackbarError() =>
+      _updateIfLoaded((s) => s.copyWith(snackbarError: null));
+
+  void clearSwipeFeedback() =>
+      _updateIfLoaded((s) => s.copyWith(swipeFeedback: null));
 
   Future<void> resetReadState() async {
     await ref.read(noticeRepositoryProvider).resetReadState();
     await refresh();
   }
 
-  void clearAllNoticesForEmptyStateTest() {
-    final current = state.value;
-    if (current != null) state = AsyncData(current.copyWith(notices: const []));
-  }
+  void clearAllNoticesForEmptyStateTest() =>
+      _updateIfLoaded((s) => s.copyWith(notices: const []));
 
   void armLoadFailure() {
     ref.read(debugFailureSwitchProvider).armLoadFailure();

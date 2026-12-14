@@ -94,8 +94,9 @@ flutter test integration_test -d windows
    - Real backend pagination, downloadable attachments via `url_launcher`, and push notifications would be added next with more time.
 4. **Known Limitations**:
    - `flutter test integration_test` on Android currently fails during Gradle compilation due to an upstream AGP 9.1 / Flutter 3.47.4 `integration_test` plugin issue (`Unresolved reference 'flutter'`); the integration test passes on Windows desktop (`flutter test integration_test -d windows`).
-5. **AI Usage Log**:
+5. **AI Usage Log & Media Deliverables**:
    - All prompts used during development are recorded chronologically in [AI_USAGE.md](AI_USAGE.md).
+   - Phone screenshots of every state are saved in [deliverables/screenshots/](deliverables/screenshots/) and the 30-second demo recording is saved at [deliverables/notice_101_demo_30s.mp4](deliverables/notice_101_demo_30s.mp4).
 
 ---
 

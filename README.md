@@ -102,11 +102,15 @@ flutter test integration_test -d windows
 
 ## Screenshots & Demo Video
 
+All media deliverables are stored in the [`deliverables/`](deliverables/) folder:
+- **30-second Demo Video:** [`deliverables/notice_101_demo_30s.mp4`](deliverables/notice_101_demo_30s.mp4)
+- **Phone Screenshots:** [`deliverables/screenshots/`](deliverables/screenshots/)
+
 ### 30-Second Demo Recording
 
-<video src="https://github.com/salmanbashar1009/10mntschool/raw/main/deliverables/notice_101_demo_30s.mp4" controls width="320"></video>
-
-- Direct link: [Watch / Download 30s Demo Video (`notice_101_demo_30s.mp4`)](deliverables/notice_101_demo_30s.mp4)
+> **Direct 1-Click Download (MP4):** [Download `notice_101_demo_30s.mp4` (3.68 MB)](https://github.com/salmanbashar1009/10mntschool/raw/main/deliverables/notice_101_demo_30s.mp4)
+>
+> *(GitHub does not render `.mp4` files inline in READMEs without a GitHub issue-upload attachment. Use the direct download link above or open [`deliverables/notice_101_demo_30s.mp4`](deliverables/notice_101_demo_30s.mp4) in the repository.)*
 
 ### Phone Screenshots (All Screens & States)
 

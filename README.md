@@ -100,6 +100,30 @@ flutter test integration_test -d windows
 
 ---
 
+## Screenshots & Demo Video
+
+### 30-Second Demo Recording
+
+<video src="https://github.com/salmanbashar1009/10mntschool/raw/main/deliverables/notice_101_demo_30s.mp4" controls width="320"></video>
+
+- Direct link: [Watch / Download 30s Demo Video (`notice_101_demo_30s.mp4`)](deliverables/notice_101_demo_30s.mp4)
+
+### Phone Screenshots (All Screens & States)
+
+| Loading (5s Skeleton) | Notices List (Light) | Notice Opened (In-Place) |
+| :---: | :---: | :---: |
+| <img src="deliverables/screenshots/01_loading_skeleton.png" width="220" alt="Loading Skeleton" /> | <img src="deliverables/screenshots/02_notices_list.png" width="220" alt="Notices List" /> | <img src="deliverables/screenshots/03_notice_opened_inplace.png" width="220" alt="Notice Opened In-Place" /> |
+
+| Save Failed (Rollback) | Empty State | Unread Caught Up |
+| :---: | :---: | :---: |
+| <img src="deliverables/screenshots/04_save_failed_rollback.png" width="220" alt="Save Failed Rollback" /> | <img src="deliverables/screenshots/05_empty_state.png" width="220" alt="Empty State" /> | <img src="deliverables/screenshots/06_caught_up_unread_empty.png" width="220" alt="Unread Caught Up" /> |
+
+| Error State (Retry) | Dark Mode | Bangla Mode |
+| :---: | :---: | :---: |
+| <img src="deliverables/screenshots/07_error_state.png" width="220" alt="Error State" /> | <img src="deliverables/screenshots/08_dark_mode.png" width="220" alt="Dark Mode" /> | <img src="deliverables/screenshots/09_bangla_mode.png" width="220" alt="Bangla Mode" /> |
+
+---
+
 ## CI/CD (GitHub Actions)
 
 The workflow at [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on every push and pull request to `main`:
